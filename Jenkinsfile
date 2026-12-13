@@ -37,15 +37,27 @@ pipeline {
             }
         }
 
-        stage('SonarQube Analysis') {
-            steps {
-                echo 'Starting SonarQube analysis...'
+        
+		stage('SonarQube Analysis') {
+		    steps {
+		        echo 'Starting SonarQube analysis...'
+		
+		        withSonarQubeEnv('SonarQube-Local') {
+		            sh 'mvn sonar:sonar'
+		        }
+		    }
+		}
+		
+		stage('Quality Gate') {
+		    steps {
+		        echo 'Waiting for SonarQube Quality Gate result...'
+		
+		        timeout(time: 10, unit: 'MINUTES') {
+		            waitForQualityGate abortPipeline: true
+		        }
+		    }
+		}
 
-                withSonarQubeEnv('SonarQube-Local') {
-                    sh 'mvn sonar:sonar'
-                }
-            }
-        }
     }
 
     post {
