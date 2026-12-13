@@ -16,6 +16,9 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>17</maven.compiler.release>
         <junit.version>5.11.0</junit.version>
+        <sonar.projectKey>simple-calculator-jenkins1</sonar.projectKey>
+		<sonar.projectName>simple-calculator-jenkins1</sonar.projectName>
+		<sonar.host.url>http://localhost:9000</sonar.host.url>
     </properties>
 
     <!-- JUnit Version Management -->
@@ -77,6 +80,11 @@
                     </archive>
                 </configuration>
             </plugin>
+            <plugin>
+    <groupId>org.sonarsource.scanner.maven</groupId>
+    <artifactId>sonar-maven-plugin</artifactId>
+    <version>5.8.0.7211</version>
+</plugin>
 
         </plugins>
     </build>
