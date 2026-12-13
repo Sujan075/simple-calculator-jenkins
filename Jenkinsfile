@@ -3,6 +3,7 @@ pipeline {
     agent any
     
     environment {
+    PATH+DOCKER = '/usr/local/bin:/Applications/Docker.app/Contents/Resources/bin'
     DOCKER_REPO = 'sujan0705/simple-calculator'
 }
 
@@ -68,6 +69,15 @@ pipeline {
         sh 'docker build -t "$DOCKER_REPO:$BUILD_NUMBER" .'
     			}
 			}
+			
+		stage('Verify Docker Access') {
+    steps {
+        echo 'Checking Docker CLI access from Jenkins...'
+        sh 'which docker'
+        sh 'docker --version'
+        sh 'docker info'
+    }
+}
 		stage('Docker Image Tag') {
     steps {
         echo 'Tagging Docker Image...'
