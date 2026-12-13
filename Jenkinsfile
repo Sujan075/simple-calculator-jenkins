@@ -11,7 +11,7 @@ pipeline {
 
         stage('SCM Synchronization') {
             steps {
-                echo 'Pulling latest code from GitHub...'
+                echo 'Fetching source code from GitHub...'
                 checkout scm
             }
         }
@@ -25,7 +25,7 @@ pipeline {
 
         stage('Compilation & Automated Testing') {
             steps {
-                echo 'Compiling and running JUnit tests...'
+                echo 'Compiling and executing JUnit tests...'
                 sh 'mvn clean package'
             }
 
@@ -36,15 +36,25 @@ pipeline {
                 }
             }
         }
+
+        stage('SonarQube Analysis') {
+            steps {
+                echo 'Starting SonarQube analysis...'
+
+                withSonarQubeEnv('SonarQube-Local') {
+                    sh 'mvn sonar:sonar'
+                }
+            }
+        }
     }
 
     post {
         success {
-            echo 'CI Pipeline completed successfully!'
+            echo 'Build and SonarQube analysis completed successfully!'
         }
 
         failure {
-            echo 'CI Pipeline failed. Check console output.'
+            echo 'Pipeline failed. Check Console Output.'
         }
     }
 }
